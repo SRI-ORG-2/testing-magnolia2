@@ -1,0 +1,47 @@
+<settings xmlns="http://maven.apache.org/SETTINGS/1.0.0"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0 https://maven.apache.org/xsd/settings-1.0.0.xsd">
+
+  <mirrors>
+    <mirror>
+      <id>customer-mirror</id>
+      <name>Customer Artifactory Maven Virtual</name>
+      <url>${env.MVN_MIRROR_URL}</url>
+      <mirrorOf>*</mirrorOf>
+    </mirror>
+  </mirrors>
+
+  <servers>
+    <server>
+      <id>customer-mirror</id>
+      <username>${env.MVN_REPO_USER}</username>
+      <password>${env.MVN_REPO_PASS}</password>
+    </server>
+  </servers>
+
+  <profiles>
+    <profile>
+      <id>use-private-repo</id>
+      <repositories>
+        <repository>
+          <id>customer-mirror</id>
+          <url>${env.MVN_MIRROR_URL}</url>
+          <releases><enabled>true</enabled></releases>
+          <snapshots><enabled>true</enabled></snapshots>
+        </repository>
+      </repositories>
+      <pluginRepositories>
+        <pluginRepository>
+          <id>customer-mirror</id>
+          <url>${env.MVN_MIRROR_URL}</url>
+          <releases><enabled>true</enabled></releases>
+          <snapshots><enabled>true</enabled></snapshots>
+        </pluginRepository>
+      </pluginRepositories>
+    </profile>
+  </profiles>
+
+  <activeProfiles>
+    <activeProfile>use-private-repo</activeProfile>
+  </activeProfiles>
+</settings>

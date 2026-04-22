@@ -1,0 +1,4 @@
+out/
+target/
+.m2/
+*.log

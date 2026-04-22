@@ -1,0 +1,9 @@
+format: json
+output: results/trivy-fs.json
+scanners:
+  - vuln
+pkg-types:
+  - library
+dependency-tree: true
+quiet: false
+timeout: 15m
